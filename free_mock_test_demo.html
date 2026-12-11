@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUVO ACADEMY Free Mock Test Demo</title>
+<style>
+:root{--navy:#071426;--panel:#10243b;--gold:#e4b64d;--text:#f7f8fb;--muted:#b8c4d5}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--text);font:16px Arial}header{padding:18px 5%;background:#0d2038;border-bottom:1px solid #e4b64d40;display:flex;justify-content:space-between;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--gold)}.wrap{max-width:850px;margin:28px auto;padding:0 15px}.card{background:var(--panel);border:1px solid #e4b64d35;border-radius:16px;padding:20px;margin-bottom:16px}h1{font-size:clamp(24px,4vw,35px);margin:0 0 8px}p{color:var(--muted)}.q{font-weight:bold;font-size:18px}.opts{display:grid;gap:9px;margin-top:14px}label{display:flex;gap:10px;padding:12px;border:1px solid #ffffff20;border-radius:9px;cursor:pointer}label:hover{border-color:var(--gold)}input{accent-color:var(--gold)}button{background:var(--gold);color:#071426;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}.score{font-size:22px;color:var(--gold);font-weight:900}
+</style></head><body><header><div class="brand">SUVO <span>ACADEMY</span></div><div>FREE MOCK TEST • DEMO</div></header><main class="wrap"><div class="card"><h1>Mathematics Mini Mock Test</h1><p>Demo quiz. Edit the JavaScript question array and answer index to customize.</p><div id="info"></div></div><div id="quiz"></div><div class="card"><button onclick="submitTest()">Submit Test</button> <button onclick="location.reload()">Restart</button><div id="result"></div></div></main>
+<script>
+const questions=[
+{q:"If 25% of a number is 40, what is the number?",options:["100","120","160","180"],answer:2},
+{q:"The average of 10, 20 and 30 is:",options:["15","20","25","30"],answer:1},
+{q:"A train travels 120 km in 2 hours. Its speed is:",options:["40 km/h","50 km/h","60 km/h","70 km/h"],answer:2}
+];
+document.getElementById("info").textContent=`${questions.length} questions • +1 mark per correct answer • No negative marking (demo)`;
+const root=document.getElementById("quiz");
+questions.forEach((q,i)=>{let c=document.createElement("div");c.className="card";let h=document.createElement("div");h.className="q";h.textContent=`Q${i+1}. ${q.q}`;c.appendChild(h);let o=document.createElement("div");o.className="opts";q.options.forEach((v,j)=>{let l=document.createElement("label"),r=document.createElement("input"),s=document.createElement("span");r.type="radio";r.name="q"+i;r.value=j;s.textContent=String.fromCharCode(65+j)+". "+v;l.append(r,s);o.appendChild(l)});c.appendChild(o);root.appendChild(c)});
+function submitTest(){let score=0,attempted=0;questions.forEach((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');if(a){attempted++;if(+a.value===q.answer)score++}});document.getElementById("result").innerHTML='<p class="score">Score: '+score+' / '+questions.length+'</p><p>Attempted: '+attempted+' • Correct: '+score+' • Incorrect: '+(attempted-score)+'</p>';window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+</script></body></html>
